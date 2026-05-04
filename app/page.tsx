@@ -375,15 +375,6 @@ export default function BuildathonPage() {
 
   const time = formatTime(remaining);
 
-  // Status label
-  const statusLabel = () => {
-    if (!loaded) return null;
-    if (status === "idle") return <span className="timer-status status-idle"><span className="status-dot" />Waiting to start</span>;
-    if (status === "running") return <span className="timer-status status-running"><span className="status-dot" />Live — Timer Running</span>;
-    if (status === "paused") return <span className="timer-status status-paused"><span className="status-dot" />Paused</span>;
-    if (status === "done") return <span className="timer-status status-done"><span className="status-dot" />🎉 Time&apos;s Up! Build Complete!</span>;
-  };
-
   // Overall progress
   const totalTasks = tasks.length;
   const doneTasks = tasks.filter((t) => t.done).length;
@@ -518,7 +509,6 @@ export default function BuildathonPage() {
           )}
         </div>
 
-        <div style={{ marginTop: 8 }}>{statusLabel()}</div>
       </section>
 
       <div className="neon-divider" />
@@ -548,7 +538,7 @@ export default function BuildathonPage() {
         {/* CENTER — Saanusan (Lead) */}
         <TaskPanel
           member="saanu"
-          name="Saanusan"
+          name="Saanu"
           role="Lead ★"
           emoji="⚡"
           colorKey="saanu"
